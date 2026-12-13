@@ -4,7 +4,7 @@
 
 Bring a small project you have almost forgotten about. Two people will try to move it forward independently. You will try two other people’s projects. Anyone comfortable directing an AI assistant can take part.
 
-[Register interest](https://github.com/commitnext/commitnext/issues/3) · [Try a ten-minute exercise first](../open-seat/README.md)
+[Join on GitHub](https://github.com/commitnext/commitnext/issues/3) · [Try a ten-minute exercise first](../open-seat/README.md)
 
 ## What would make the project worth picking up again?
 
@@ -22,11 +22,11 @@ A lesson plan with a clear classroom exercise works too. Choose something a peer
 
 ## How to join
 
-**You can register interest without an invitation.** If you’re comfortable being identified on GitHub, comment “Interested” on [the pilot thread](https://github.com/commitnext/commitnext/issues/3). Keep the project itself out of the thread.
+**Sign in to GitHub and comment “Interested” on [issue #3](https://github.com/commitnext/commitnext/issues/3).** This is the only way to register for Experiment 09, even if someone invited you directly.
 
-If someone invited you directly, you can reply to them privately instead. **What have you put down? What small change would get you moving again?**
+Your username and comment will be public. Keep your project brief and contact details private. The host will confirm the six places and dates separately.
 
-Wait for the host to confirm the group and dates before sharing files. Agree privately on who can see the materials, which tools can process them, how the owner can reuse the work and when copies will be deleted. Use only material you can share. Keep private submissions, contact details, client work, credentials and real customer records out of this repository.
+Once your place is confirmed, agree privately with the host on who can see the materials, which tools can process them, how the owner can reuse the work and when copies will be deleted. Use only material you can share. Keep private submissions, contact details, client work, credentials and real customer records out of this repository.
 
 ## What happens during the week?
 
