@@ -22,7 +22,9 @@ A lesson plan with a clear classroom exercise works too. Choose something a peer
 
 ## How to join
 
-Reply privately to the person who invited you with two sentences. **What have you put down? What small change would get you moving again?** If you have repository access and are comfortable being identified, you may simply write “Interested” on [the pilot thread](https://github.com/commitnext/commitnext/issues/3).
+**You can register interest without an invitation.** If you’re comfortable being identified on GitHub, comment “Interested” on [the pilot thread](https://github.com/commitnext/commitnext/issues/3). Keep the project itself out of the thread.
+
+If someone invited you directly, you can reply to them privately instead. **What have you put down? What small change would get you moving again?**
 
 Wait for the host to confirm the group and dates before sharing files. Agree privately on who can see the materials, which tools can process them, how the owner can reuse the work and when copies will be deleted. Use only material you can share. Keep private submissions, contact details, client work, credentials and real customer records out of this repository.
 
@@ -52,6 +54,6 @@ The original commitment is complete. During the next seven days anyone may spend
 
 Report missing attempts, withdrawals and unknown outcomes separately. Six comparisons can reveal surprises. Different projects, people and tools limit what we can attribute to the note. The exchange also leaves open [whether the same person could have achieved as much with a fresh session](https://github.com/commitnext/commitnext/issues/4).
 
-The group receives a private summary. Each participant decides separately whether their name, work or comments may be shared more widely.
+The group receives a private summary. Each participant decides separately whether their name, work or comments may be shared more widely. The [CommitNext licence](../../README.md#licence) covers the experiment materials. Your own project keeps its existing terms.
 
 [Experiments 01–08](../README.md) · [How credit works](../../CONTRIBUTORS.md) · [CommitNext](../../README.md)
