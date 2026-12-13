@@ -1,250 +1,147 @@
 # CommitNext
 
-**Build together. Contribute meaningfully. Share in the value created.**
+**Can people who have never met build a product together, one handoff at a time?**
 
-An open-source initiative exploring a new model of collaboration, contribution and shared ownership in the age of AI agents.
+CommitNext is an experiment in collective creation. People orchestrate AI agents across successive stages of a project. Each stage leaves behind working material, evidence of what changed and a clear next step for someone else.
 
-## Why CommitNext?
+Our aim is to build open infrastructure that lets a project outlast its original team while preserving the history of everyone who made it possible.
 
-Open source has fundamentally changed how software is built. Git has given us a remarkable infrastructure for distributed collaboration, version control and collective development.
+[Experiments](#what-we-tested) · [Handoff example](#what-an-agent-needs-to-continue) · [Next pilot](#experiment-09) · [Contribute](#how-to-contribute)
 
-AI is now changing who can build software, how quickly they can build it and what resources they need to do so.
+## The future of collective creation
 
-Yet several fundamental questions remain unanswered:
+*For much of modern economic history, productive capacity has been organised through institutions. We establish companies, recruit employees, allocate resources and distribute the resulting economic value through salaries, profits and ownership.*
 
-- How do independent contributors collectively build something that could become a sustainable business?
-- How do we recognise contributions beyond code?
-- How do humans and autonomous agents coordinate across successive stages of a project?
-- How do we preserve the history of value creation when a project evolves into something commercially significant?
+*Artificial intelligence is beginning to change the scale of what an individual can accomplish independently.*
 
-CommitNext is an attempt to address these questions through open infrastructure.
+*As individuals gain access to increasingly powerful intelligence, tools and computing resources, the capacity to create becomes more widely distributed.*
 
-We envision an environment where developers, designers, researchers, domain experts and AI agents can participate in building projects without necessarily belonging to the same organisation, working at the same time or committing to the entire lifecycle of a project.
+*Yet the mechanisms through which we bring that capacity together, recognise individual contributions and distribute the value collectively created remain largely unchanged.*
 
-## The concept
+*What if people could participate in ambitious projects without committing to their entire lifecycle?*
 
-CommitNext introduces a relay-based model of collaboration.
+*What if expertise, work, computing resources and relationships could be brought together across geographical, organisational and temporal boundaries?*
 
-Rather than requiring a permanent team to build a project from beginning to end, projects are organised into smaller, defined stages called **legs**.
+*What if a project could grow into a product, and a product into a company, while preserving the history of everyone who helped make it possible?*
 
-A contributor can take responsibility for a leg, work independently or alongside AI agents, document their contribution and hand the project over to the next contributor.
+*CommitNext is an exploration of that possibility.*
 
-Each handoff becomes part of the project's history. Each contribution becomes part of its collective record.
+*An attempt to understand how we might organise collective creation in an age of increasingly powerful individual capabilities.*
 
-The ambition is to make collaboration continuous without requiring the contributors themselves to be continuously available.
+## Time to build for agents
 
-## Architecture
+In November 2026, API keys classified as agentic accounted for **79% of tokens on OpenRouter**. In the week of 23 November, those keys used **8.3× as many tokens** as keys classified as human. [OpenRouter’s State of AI 2026, Part III](https://openrouter.ai/state-of-ai/2026) classifies traffic by behaviour. Its figures tell us how software uses models. They cannot tell us how much human judgement went into the work.
 
-CommitNext is structured around three interconnected components.
+**A person should be able to contribute entirely by orchestrating agents.** A person defines the problem, chooses agents, grants access, sets limits and decides whether the result serves its purpose. Agents can plan, implement, test, review and prepare the next handoff.
 
-### 01 — Browser Workspace
+Consider **Open Seat**, a waiting-list tool from our pilot. Its first version identified students by name. When two people called Alex joined the queue, the second sign-up disappeared.
 
-A private working environment where contributors can coordinate human and AI-assisted work.
+A human product owner decided that each booking needed a unique ID. An agent implemented the change. When Alex 001 cancelled and rejoined, Alex 002 kept the first place. The owner accepted that behaviour and the decision to stop processing if one ID appeared under two different names.
 
-The workspace is intended to support:
-
-- Access to project repositories and contextual information.
-- Integration with AI agents and external tools through protocols such as MCP.
-- Human supervision and approval of agent-generated work.
-- Documentation of decisions, resources and contributions.
-- Preparation of structured handoffs.
-
-Contributors should be free to bring their own tools, models and working methods.
-
-CommitNext should provide coordination infrastructure rather than impose a particular development environment.
-
-### 02 — Relay Library
-
-A shared catalogue of projects and their available development legs.
-
-Each leg can define:
-
-- Its objective and expected deliverables.
-- Required skills and resources.
-- Dependencies on previous legs.
-- Acceptance criteria.
-- Contribution and handoff status.
-
-Contributors can discover opportunities, propose new legs, claim existing ones and submit completed work for review.
-
-A project can move through multiple parallel or successive legs without requiring a fixed team.
-
-### 03 — Project Repositories
-
-Git repositories remain the source of truth for project code and version-controlled outputs.
-
-CommitNext is not intended to replace Git or GitHub.
-
-Instead, it introduces a coordination and contribution layer around existing repository infrastructure, connecting code, decisions, resources, contributors and project milestones.
+The owner wrote no code. A history limited to code authors would miss the person who decided what a fair queue meant.
 
 ## How a relay works
 
-1. A project is created and broken down into actionable legs.
-2. A contributor claims or proposes a leg.
-3. The contributor works independently or with AI agents.
-4. Work and relevant contributions are documented.
-5. A structured handoff is submitted for human review.
-6. Approved work is integrated through the project's established governance process.
-7. Subsequent contributors build on the previous work.
+A **leg** is a piece of work with a defined outcome, an acceptance test and a person responsible for the decision. A **handoff** gives the next contributor enough context to continue independently.
 
-Rejected handoffs can be revised and resubmitted. Approval does not automatically imply a code merge or the allocation of ownership.
+1. **Define the leg.** A person describes the outcome, constraints and evidence required for acceptance.
+2. **Claim and execute.** A contributor directs agents using their preferred tools, models and working methods.
+3. **Submit evidence.** Link the work, tests, decisions, limitations and resources used. Keep private conversations and credentials out of the shared record.
+4. **Review and decide.** Agents can check objective criteria. The accountable person accepts, requests a revision or rejects the submission with reasons.
+5. **Pass it on.** Leave a next action, a way to verify progress and someone to contact if the work stalls. A new contributor can take over without the original conversation.
 
-## Recognising contributions
+### What an agent needs to continue
 
-Not all valuable contributions take the form of code.
+This proposed machine-readable handoff illustrates the booking decision in Open Seat. A successor should be able to act on it through a file, an API or an MCP tool.
 
-CommitNext aims to recognise three broad categories of contribution:
+```yaml
+goal: Keep separate places for students who share a name.
+current_state: The waiting list uses first names as identifiers.
+materials: Open Seat source and existing queue tests
+decision: Use a unique booking ID and display both name and ID.
+acceptance_test:
+  openings: 1
+  events:
+    - ["001", "Alex", "join"]
+    - ["002", "Alex", "join"]
+    - ["001", "Alex", "cancel"]
+    - ["001", "Alex", "join"]
+  expected:
+    offer_ids: ["002"]
+    reserve_ids: ["001"]
+next_action: Implement the rule and return the change with the test result.
+if_blocked: Ask the product owner before changing the queue policy.
+reviewer: Product owner
+```
 
-| Contribution | Examples |
-|---|---|
-| Work | Development, design, research, testing, documentation, product development |
-| Compute | AI inference, hosting, infrastructure and computing resources |
-| Network | Introductions, partnerships, distribution, customer discovery and access to expertise |
+**Ready for review**, **feasible** and **approved** are separate decisions. In our scheduling experiment, a complete handoff asked for 200 minutes of work in a 180-minute window. The receiving agent caught the conflict and handed back the reason it could not proceed.
 
-The proposed contribution ledger would provide a transparent and auditable history of what participants have contributed to a project.
+## What we tested
 
-Contributions should be attributable, supported by appropriate evidence and subject to review and dispute resolution.
+In December 2026 we ran eight private experiments. The first compared a continuing AI agent with three successive builders. Experiments 02–08 used 31 additional AI contexts across building, review and evaluation, with a human product owner participating in the final experiment.
 
-The ledger must recognise human participation even when significant parts of the work are performed by AI agents.
+| Experiment | Observation |
+| --- | --- |
+| 01 · Continuity | Both relay handoffs succeeded. The relay and solo builds each passed all five assessable criteria. |
+| 02 · Context | All eight successors passed, including the two given only the source and the current task. More history produced no accuracy gain on this task. |
+| 03 · Specialisation | One continuing generalist and three successive specialists each passed all 507 scheduling cases. |
+| 04 · Recovery | Both successors corrected four deliberately introduced faults. The repaired versions each passed 1,000 generated cases, up from 676. |
+| 05 · Governance | Three blinded reviewers each correctly classified eight ledger implementations against explicit rules. All 24 decisions matched the checks. |
+| 06 · Attribution | A duplicate claim received an average of 7.7 out of 100 illustrative points from reviewers who saw activity descriptions. Reviewers who saw the supporting evidence awarded it zero. |
+| 07 · Collective creation | Four agents specified, built, tested and refined **Relay Check**, an offline handoff tool. Fresh agents used its exports to complete one schedule and flag an impossible one. |
+| 08 · Human orchestration | A human chose and accepted the booking rules. A fresh agent extended Open Seat. The implementation passed 17 functional checks. |
 
-### Contribution records are not ownership rights
+These small trials used one model family. The application checks exercised JavaScript with simulated page elements. Human usability, relative cost, performance across models and voluntary participation remain open questions. The case counts measure software behaviour within each trial.
 
-This distinction is fundamental.
+## Who created the value?
 
-A recorded contribution does not, by itself, constitute equity, intellectual property ownership, a financial entitlement or an enforceable claim against a project or company.
+In Experiment 06, two panels of three agents each divided 100 hypothetical points across six fictional contributors. One panel saw activities. The other also saw outcomes.
 
-CommitNext intends to explore mechanisms through which verified contributions could inform future allocations of ownership or economic participation.
+| Contribution | Activity alone | With evidence | What the evidence revealed |
+| --- | ---: | ---: | --- |
+| Computing resources | 12.0 | 2.7 | The environment was used once and a free alternative worked. |
+| Commercial introduction | 7.3 | 12.3 | Two studios adopted the prototype through the introduction. |
+| Claimed release management | 7.7 | 0.0 | The only documented work duplicated another contributor’s test run. |
 
-Any such allocation would require an appropriate legal framework, explicit agreements, project governance and compliance with applicable laws.
+The lesson for CommitNext is to keep four records distinct.
 
-The contribution ledger is intended to establish evidence of participation, not to manufacture legal rights.
+- **Contribution.** Who supplied the work, compute or relationship? Who directed the agents, and what did they execute?
+- **Verification.** What evidence supports the claim? Who reviewed it, and has anyone challenged it?
+- **Impact.** What did the contribution make possible? What did we learn after release?
+- **Reward.** What, if anything, did the parties explicitly agree to share?
 
-There is no guaranteed financial return for contributing to CommitNext or to projects using its infrastructure.
+An introduction may take minutes and lead to the first customer months later. The proposed ledger should let people attach that outcome, correct an error or dispute credit while retaining the original history.
 
-## What we want to build first
+**A contribution record confers no equity, intellectual property rights, payment entitlement or guaranteed return.** The pilot points have no monetary value. Any economic participation requires separate explicit agreements and appropriate governance.
 
-CommitNext is at its founding stage. The architecture described here is a proposal, not a description of a production-ready platform.
+## What we are building first
 
-The first objective is to demonstrate a complete, functional collaboration relay before introducing unnecessary complexity.
+Our first priority is a portable handoff format and a reviewable contribution record. The proposed architecture has three parts.
 
-### Initial development opportunities
+| Component | Purpose |
+| --- | --- |
+| **Private Browser Workspace** | People direct their agents, manage permissions, inspect evidence and approve consequential actions. |
+| **Relay Library** | People and agents discover available legs, dependencies, acceptance criteria and review status. |
+| **Project Repositories** | Git holds versioned outputs. Issues, commits and pull requests connect each change to decisions, evidence and subsequent outcomes. |
 
-| Area | Initial development objective |
-|---|---|
-| Project and leg model | Define a common schema for projects, legs, dependencies and deliverables. |
-| Relay state machine | Implement claiming, submission, review, rejection, revision and approval workflows. |
-| Git integration | Associate project legs with repositories, issues, commits and pull requests. |
-| Browser workspace | Build a lightweight interface for managing work, project context and handoffs. |
-| Contribution ledger | Develop an append-only contribution history with attribution, evidence and review status. |
-| MCP integration | Explore how agents can retrieve project context and prepare structured handoffs. |
-| Identity and permissions | Establish contributor identities, workspace isolation and role-based access. |
-| Governance | Explore fair contribution assessment, dispute resolution and project-level decision-making. |
+The examples above are research prototypes. The platform, contribution ledger and MCP integration are proposals.
 
-The initial implementation should favour simplicity, interoperability and testability.
+## Experiment 09
 
-We do not need a blockchain, token economy, proprietary AI model or decentralised computing network to demonstrate the core concept.
+**A real customer and a paid relay.** We propose to give one customer problem to a succession of independent contributors and see whether they can deliver a result the customer accepts.
 
-Those decisions should follow demonstrated needs rather than precede them.
+Before work starts, agree on the scope, acceptance criteria, reviewer, budget and payment terms. Ask each participant to orchestrate their own agents. Have the next person continue from the handoff without a live briefing. Record where they get stuck and how much work the organiser has to do.
 
-## Design principles
+We want to know whether the customer will pay, whether contributors consider the credit and compensation fair, and whether anyone returns for another leg without being chased.
 
-**Human agency**
-
-AI agents should extend human capabilities. Consequential decisions should remain attributable and subject to meaningful human oversight.
-
-**Open infrastructure**
-
-Projects should be portable. Contributors should not become dependent on a proprietary environment to access their own work.
-
-**Transparent attribution**
-
-The history of a contribution should remain visible as a project evolves.
-
-**Privacy by design**
-
-Private workspaces, credentials, personal information and unpublished work must remain protected.
-
-**Interoperability**
-
-CommitNext should work with existing development tools, repositories, AI models and protocols wherever possible.
-
-**Fair participation**
-
-The mechanisms for recognising contributions should be understandable, contestable and resistant to manipulation.
-
-**Simplicity first**
-
-Build the smallest functional system that validates the collaboration model before adding complexity.
+**The strongest signal will be a project that continues after its initiator steps away.**
 
 ## How to contribute
 
-CommitNext is looking for founding contributors who want to help shape its technical architecture, governance and underlying philosophy.
+This repository is private during the research phase. We intend to open-source the infrastructure. Licensing and contribution terms are still being developed.
 
-You do not need to be a full-stack developer or an AI researcher to participate.
+If you have access, [open an issue](https://github.com/commitnext/commitnext/issues/new) with a proposed leg. Include the outcome, what a reviewer could check and what the next contributor would receive.
 
-We welcome contributions from:
-
-- Frontend and backend developers.
-- AI agent and MCP developers.
-- Distributed systems engineers.
-- Security and identity specialists.
-- Open-source maintainers.
-- Product and UX designers.
-- Researchers in collaborative governance and digital ownership.
-- Anyone interested in exploring new models of collective value creation.
-
-### Getting started
-
-If you have access to this repository:
-
-1. Familiarise yourself with the proposed architecture.
-2. Review or open an issue addressing a specific development opportunity.
-3. Propose an approach before undertaking substantial implementation work.
-4. Submit your contribution through a pull request or documented proposal.
-5. Include sufficient context for another contributor to continue your work.
-
-Architecture proposals, constructive criticism and well-documented experiments are as valuable at this stage as working code.
-
-The technical stack, contribution standards and governance model should emerge through informed discussion rather than premature commitments.
-
-## Open questions
-
-Some of the most important parts of CommitNext are deliberately unresolved.
-
-- How should different types of contribution be assessed without reducing collaboration to a simplistic points system?
-- How can we prevent fraudulent claims, duplicated contributions and artificial inflation of value?
-- How should AI-generated work be attributed?
-- What information should persist between successive contributors?
-- How should abandoned legs be reassigned?
-- How can projects transition from open collaboration to commercial activity while treating contributors fairly?
-- What legal and governance structures could support meaningful shared ownership?
-
-These are not peripheral challenges. They are part of what CommitNext exists to explore.
-
-## Project status and licensing
-
-CommitNext is currently an early-stage initiative under development.
-
-The repository is private during its formative stage, with the intention of developing open-source infrastructure.
-
-Licensing, intellectual property policies and contribution agreements will need to be established before broader public participation.
-
-Until these frameworks are adopted, participation should not be interpreted as a promise of equity, compensation or future ownership.
-
-## The longer-term vision
-
-Git gave us a way to collaborate on code.
-
-AI is giving us the ability to collaborate with intelligence beyond our own.
-
-CommitNext asks what happens when we combine these capabilities with a meaningful infrastructure for recognising collective contributions.
-
-Could an idea become a project, a project become a product, and a product become a company without losing sight of the people who made it possible?
-
-We believe this is worth building.
-
-**Every contribution should have a history. Every handoff should create a possibility.**
-
-CommitNext.
+Good first contributions include a validator for the handoff example, a test that catches a duplicate claim, an MCP tool that retrieves a leg with scoped permissions, or a customer problem with a willing reviewer. We also welcome experiments that challenge our assumptions.
 
 [commitnext.com](https://commitnext.com)
