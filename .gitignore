@@ -1,0 +1,5 @@
+# Keep local participant material outside version control.
+experiments/09/private/
+experiments/09/*filled*.pdf
+.venv/
+__pycache__/
